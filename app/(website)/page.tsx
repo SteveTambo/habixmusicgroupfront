@@ -86,6 +86,40 @@ const playlists = [
   },
 ]
 
+const solanaAlbums = [
+  { username: "thisisbryvvn", slug: "s-ii", title: "S II", artist: "BRYVVN" },
+  {
+    username: "thisisbryvvn",
+    slug: "casino-hours",
+    title: "Casino Hours",
+    artist: "BRYVVN",
+  },
+  {
+    username: "thisisbryvvn",
+    slug: "playbook-ep",
+    title: "Playbook (EP)",
+    artist: "BRYVVN",
+  },
+  {
+    username: "thisisbryvvn",
+    slug: "roses-are-violet",
+    title: "Roses Are Violet",
+    artist: "BRYVVN",
+  },
+  {
+    username: "thisisbryvvn",
+    slug: "game-fears-deep-in-the-tropics",
+    title: "Game Fears: Deep in the Tropics",
+    artist: "BRYVVN",
+  },
+  {
+    username: "bryvvnfanbase",
+    slug: "cah-crops",
+    title: "CA$H CROPS",
+    artist: "TO BE HIRO",
+  },
+]
+
 export default function IndexPage() {
   return (
     <>
@@ -102,7 +136,7 @@ export default function IndexPage() {
                 url: siteUrl,
                 logo: `${siteUrl}/habix-logo-ink.png`,
                 description:
-                  "An independent music and entertainment company based in Nairobi, Kenya, working across recorded music, artist development, merchandising, audiovisual production, and brand partnerships.",
+                  "An independent music and entertainment company based in Nairobi, Kenya, developing artists, labels, and releases on Audius for audiences across Africa and beyond.",
                 foundingDate: "2024",
                 address: {
                   "@type": "PostalAddress",
@@ -115,6 +149,8 @@ export default function IndexPage() {
                   "Music merchandising",
                   "Audiovisual production",
                   "Music brand partnerships",
+                  "Audius music releases",
+                  "Music on Solana",
                 ],
               },
               {
@@ -130,6 +166,21 @@ export default function IndexPage() {
                     name: playlist.title,
                     description: playlist.description,
                     url: `https://open.spotify.com/playlist/${playlist.id}`,
+                  },
+                })),
+              },
+              {
+                "@type": "ItemList",
+                name: "Audius albums by BRYVVN and TO BE HIRO",
+                description:
+                  "Discover BRYVVN albums and CA$H CROPS by TO BE HIRO on Audius.",
+                itemListElement: solanaAlbums.map((album, index) => ({
+                  "@type": "ListItem",
+                  position: index + 1,
+                  item: {
+                    "@type": "MusicAlbum",
+                    name: album.title,
+                    url: `https://audius.co/${album.username}/album/${album.slug}`,
                   },
                 })),
               },
@@ -394,6 +445,69 @@ export default function IndexPage() {
                   sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox"
                   src={`https://open.spotify.com/embed/playlist/${playlist.id}?utm_source=generator`}
                   title={`Spotify playlist: ${playlist.title}`}
+                />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="music-on-solana"
+        aria-labelledby="music-on-solana-title"
+        className="scroll-mt-24 bg-white px-4 py-20 md:px-16 md:py-28 lg:px-32"
+      >
+        <div className="mx-auto max-w-[100rem]">
+          <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-habix-ink uppercase">
+                The HMG listening room
+              </p>
+              <h2
+                id="music-on-solana-title"
+                className="max-w-3xl text-4xl leading-tight font-extrabold tracking-[-0.05em] md:text-6xl"
+              >
+                Music on Solana.
+              </h2>
+            </div>
+            <p className="max-w-md font-serif text-lg leading-relaxed text-gray-600">
+              Discover BRYVVN releases on Audius, featured by Habix Music
+              Group.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {solanaAlbums.map((album) => (
+              <article
+                className="overflow-hidden rounded-xl border border-black/10 bg-white p-3 shadow-sm md:p-4"
+                key={`${album.username}/${album.slug}`}
+              >
+                <div className="mb-3 flex items-center justify-between gap-4 px-1">
+                  <div>
+                    <h3 className="text-xl font-extrabold tracking-tight md:text-2xl">
+                      {album.title}
+                    </h3>
+                    <p className="mt-1 text-xs tracking-[0.12em] text-gray-500 uppercase">
+                      By {album.artist} on Audius
+                    </p>
+                  </div>
+                  <Link
+                    aria-label={`Listen to ${album.title} on Audius`}
+                    className="shrink-0 text-xs font-bold tracking-[0.08em] text-habix-ink uppercase transition hover:text-habix-coral"
+                    href={`https://audius.co/${album.username}/album/${album.slug}`}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Listen on Audius <ReleaseArrow />
+                  </Link>
+                </div>
+                <iframe
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  className="block h-[352px] w-full rounded-lg border-0"
+                  loading="lazy"
+                  sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-popups-to-escape-sandbox"
+                  src={`https://audius.co/embed/album/${album.username}/${album.slug}`}
+                  title={`Audius album: ${album.title}`}
                 />
               </article>
             ))}

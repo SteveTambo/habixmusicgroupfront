@@ -9,10 +9,18 @@ test('homepage content and wallet picker work on desktop and mobile', async ({pa
   )
   await page.goto('/')
 
-  await expect(page).toHaveTitle('Habix Music Group | Independent Music Company in Nairobi')
+  await expect(page).toHaveTitle('Habix Music Group | Music on Solana & Audius in Nairobi')
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /independent music and entertainment company in Nairobi/,
+    /Discover BRYVVN albums and CA\$H CROPS by TO BE HIRO on Audius/,
+  )
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
+    'content',
+    'Habix Music Group | Music on Solana & Audius in Nairobi',
+  )
+  await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute(
+    'content',
+    /Discover BRYVVN albums and CA\$H CROPS by TO BE HIRO on Audius/,
   )
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
@@ -42,6 +50,54 @@ test('homepage content and wallet picker work on desktop and mobile', async ({pa
           }),
         ]),
       }),
+      expect.objectContaining({
+        '@type': 'ItemList',
+        name: 'Audius albums by BRYVVN and TO BE HIRO',
+        itemListElement: expect.arrayContaining([
+          expect.objectContaining({
+            item: expect.objectContaining({
+              '@type': 'MusicAlbum',
+              name: 'S II',
+              url: 'https://audius.co/thisisbryvvn/album/s-ii',
+            }),
+          }),
+          expect.objectContaining({
+            item: expect.objectContaining({
+              '@type': 'MusicAlbum',
+              name: 'Casino Hours',
+              url: 'https://audius.co/thisisbryvvn/album/casino-hours',
+            }),
+          }),
+          expect.objectContaining({
+            item: expect.objectContaining({
+              '@type': 'MusicAlbum',
+              name: 'Playbook (EP)',
+              url: 'https://audius.co/thisisbryvvn/album/playbook-ep',
+            }),
+          }),
+          expect.objectContaining({
+            item: expect.objectContaining({
+              '@type': 'MusicAlbum',
+              name: 'Roses Are Violet',
+              url: 'https://audius.co/thisisbryvvn/album/roses-are-violet',
+            }),
+          }),
+          expect.objectContaining({
+            item: expect.objectContaining({
+              '@type': 'MusicAlbum',
+              name: 'Game Fears: Deep in the Tropics',
+              url: 'https://audius.co/thisisbryvvn/album/game-fears-deep-in-the-tropics',
+            }),
+          }),
+          expect.objectContaining({
+            item: expect.objectContaining({
+              '@type': 'MusicAlbum',
+              name: 'CA$H CROPS',
+              url: 'https://audius.co/bryvvnfanbase/album/cah-crops',
+            }),
+          }),
+        ]),
+      }),
     ]),
   )
   await expect(page.getByRole('heading', {name: 'Independent music, global ambition.'})).toBeVisible()
@@ -50,7 +106,7 @@ test('homepage content and wallet picker work on desktop and mobile', async ({pa
   await expect(page.getByRole('heading', {name: 'VIP Women’s Club'})).toBeVisible()
   await expect(page.getByRole('heading', {name: 'Playlists for the journey.'})).toBeVisible()
   await expect(page.getByRole('heading', {name: '4EVER WAVY 🌊'})).toBeVisible()
-  await expect(page.getByRole('heading', {name: 'DEEP IN THE TROPICS'})).toBeVisible()
+  await expect(page.getByRole('heading', {name: 'DEEP IN THE TROPICS', exact: true})).toBeVisible()
   await expect(page.getByRole('link', {name: 'Explore our labels'}).locator('svg')).toBeVisible()
   await expect(page.getByRole('heading', {name: 'Our stores.'})).toBeVisible()
   await expect(page.getByRole('link', {name: 'Stores', exact: true})).toHaveAttribute('href', '/#stores')
@@ -103,6 +159,55 @@ test('homepage content and wallet picker work on desktop and mobile', async ({pa
     'href',
     'https://open.spotify.com/playlist/2j02x8aOV6aB4Z1TWwrAJ6',
   )
+  await expect(page.getByRole('heading', {name: 'Music on Solana.'})).toBeVisible()
+  await expect(page.getByRole('link', {name: 'Music on Solana', exact: true})).toHaveAttribute(
+    'href',
+    '/#music-on-solana',
+  )
+  await expect(page.locator('#music-on-solana iframe[title^="Audius album:"]')).toHaveCount(6)
+  const solanaAlbumLinks = [
+    [
+      'S II',
+      'https://audius.co/thisisbryvvn/album/s-ii',
+      'https://audius.co/embed/album/thisisbryvvn/s-ii',
+    ],
+    [
+      'Casino Hours',
+      'https://audius.co/thisisbryvvn/album/casino-hours',
+      'https://audius.co/embed/album/thisisbryvvn/casino-hours',
+    ],
+    [
+      'Playbook (EP)',
+      'https://audius.co/thisisbryvvn/album/playbook-ep',
+      'https://audius.co/embed/album/thisisbryvvn/playbook-ep',
+    ],
+    [
+      'Roses Are Violet',
+      'https://audius.co/thisisbryvvn/album/roses-are-violet',
+      'https://audius.co/embed/album/thisisbryvvn/roses-are-violet',
+    ],
+    [
+      'Game Fears: Deep in the Tropics',
+      'https://audius.co/thisisbryvvn/album/game-fears-deep-in-the-tropics',
+      'https://audius.co/embed/album/thisisbryvvn/game-fears-deep-in-the-tropics',
+    ],
+    [
+      'CA$H CROPS',
+      'https://audius.co/bryvvnfanbase/album/cah-crops',
+      'https://audius.co/embed/album/bryvvnfanbase/cah-crops',
+    ],
+  ] as const
+  for (const [title, href, embedSrc] of solanaAlbumLinks) {
+    await expect(page.getByRole('link', {name: `Listen to ${title} on Audius`})).toHaveAttribute(
+      'href',
+      href,
+    )
+    await expect(page.locator(`iframe[title="Audius album: ${title}"]`)).toHaveAttribute(
+      'src',
+      embedSrc,
+    )
+  }
+  await expect(page.getByText('By TO BE HIRO on Audius', {exact: true})).toBeVisible()
   await expect(
     page.getByText('featured by Habix Music Group', {exact: false}).first(),
   ).toBeVisible()
