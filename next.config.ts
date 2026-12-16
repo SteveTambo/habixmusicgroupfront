@@ -8,6 +8,7 @@ const config: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   experimental: {
+    agentUpgrade: 'security',
     turbopackRustReactCompiler: true,
   },
   images: {

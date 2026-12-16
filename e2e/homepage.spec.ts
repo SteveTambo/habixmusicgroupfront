@@ -230,8 +230,50 @@ test('homepage content and wallet picker work on desktop and mobile', async ({pa
   await page.getByRole('button', {name: 'Close wallet dialog'}).click()
   await expect(walletDialog).not.toBeVisible()
 
+  const rejectedAmount = await page.request.post('/api/support', {data: {amount: 0}})
+  expect(rejectedAmount.status()).toBe(400)
+  expect(await rejectedAmount.json()).toEqual({
+    error: 'Enter an amount from 1 to 500 USDC, with at most two decimal places.',
+  })
+
+  await page.route('**/api/support', async (route) => {
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        intentId: 'intent-test-1',
+        expiresAt: '2099-01-01T00:00:00.000Z',
+        breakdown: {
+          netAmount: 10,
+          vatAmount: 0,
+          transactionFee: 0.16,
+          total: 10.16,
+          currency: 'USDC',
+        },
+      }),
+    })
+  })
+
+  await page.getByRole('button', {name: 'Support'}).click()
+  const supportDialog = page.getByRole('dialog', {name: 'Support Habix Music Group'})
+  await expect(supportDialog).toBeVisible()
+  await supportDialog.getByRole('button', {name: '10 USDC'}).click()
+  await supportDialog.getByRole('button', {name: 'Continue'}).click()
+  await expect(supportDialog.getByText('10.00 USDC', {exact: true})).toBeVisible()
+  await expect(supportDialog.getByText('0.16 USDC', {exact: true})).toBeVisible()
+  await expect(supportDialog.getByText('10.16 USDC', {exact: true})).toBeVisible()
+  await expect(supportDialog.getByRole('link', {name: 'Pay with a Solana wallet'})).toHaveAttribute(
+    'href',
+    /^solana:/,
+  )
+  await expect(supportDialog.getByRole('figure', {name: 'Solana Pay QR code'})).toBeVisible()
+  await supportDialog.getByRole('button', {name: 'Close support dialog'}).click()
+  await expect(supportDialog).not.toBeVisible()
+
   await page.setViewportSize({width: 390, height: 844})
   await expect(page.getByRole('button', {name: 'Connect wallet'})).toBeVisible()
+  await page.getByRole('button', {name: 'Support'}).click()
+  await expect(page.getByRole('dialog', {name: 'Support Habix Music Group'})).toBeVisible()
+  await page.getByRole('button', {name: 'Close support dialog'}).click()
   await expect(page.getByRole('heading', {name: 'Independent music, global ambition.'})).toBeVisible()
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),

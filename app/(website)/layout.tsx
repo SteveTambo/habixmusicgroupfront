@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import ReleaseArrow from './ReleaseArrow'
+import SupportButton from './SupportButton'
 import WalletConnect from './WalletConnect'
 
 export default function WebsiteLayout({children}: LayoutProps<'/'>) {
@@ -61,7 +62,8 @@ export default function WebsiteLayout({children}: LayoutProps<'/'>) {
               About
             </Link>
           </div>
-          <div className="ml-auto">
+          <div className="ml-auto flex items-center gap-2">
+            <SupportButton />
             <WalletConnect />
           </div>
         </nav>
