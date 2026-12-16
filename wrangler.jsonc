@@ -1,9 +1,12 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "habix-music-group",
+  "name": "habixmusicgroupfront",
   "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-02",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
   "upload_source_maps": true,
   "assets": {
     "directory": ".open-next/assets",
