@@ -85,14 +85,14 @@ export default function SupportButton() {
         const message =
           body && typeof body === 'object' && 'error' in body && typeof body.error === 'string'
             ? body.error
-            : 'Support checkout is unavailable right now.'
+            : 'Fund checkout is unavailable right now.'
         setError(message)
         return
       }
       setIntent(body as SupportIntent)
     } catch {
       if (id !== requestId.current) return
-      setError('Support checkout is unavailable right now.')
+      setError('Fund checkout is unavailable right now.')
     } finally {
       if (id === requestId.current) setLoading(false)
     }
@@ -107,7 +107,7 @@ export default function SupportButton() {
         onClick={() => setDialogOpen(true)}
         type="button"
       >
-        Support
+        Fund
       </button>
       <dialog
         aria-labelledby="support-dialog-title"
@@ -118,10 +118,10 @@ export default function SupportButton() {
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
           <h2 className="text-base font-semibold" id="support-dialog-title">
-            Support Habix Music Group
+            Fund Habix Music Group
           </h2>
           <button
-            aria-label="Close support dialog"
+            aria-label="Close fund dialog"
             className="rounded p-1 text-2xl leading-none text-white/60 hover:text-white"
             onClick={resetDialog}
             type="button"
@@ -134,7 +134,7 @@ export default function SupportButton() {
             <>
               <dl className="space-y-2 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-white/60">Support</dt>
+                  <dt className="text-white/60">Fund</dt>
                   <dd>{formatUsdc(intent.breakdown.netAmount)}</dd>
                 </div>
                 <div className="flex justify-between gap-4">

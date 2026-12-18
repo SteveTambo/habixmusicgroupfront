@@ -11,7 +11,7 @@ export default function WebsiteLayout({children}: LayoutProps<'/'>) {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-habix-ink text-white">
         <nav
           aria-label="Main navigation"
-          className="relative mx-auto flex w-full max-w-[100rem] items-center gap-3 px-4 py-1 md:gap-5 md:px-16 md:py-2 lg:px-32"
+          className="mx-auto grid w-full max-w-[100rem] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-1 md:gap-4 md:px-16 md:py-2 lg:px-32"
         >
           <Link aria-label="Habix Music Group home" className="shrink-0" href="/">
             <Image
@@ -24,45 +24,45 @@ export default function WebsiteLayout({children}: LayoutProps<'/'>) {
               width={1512}
             />
           </Link>
-          <div className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1.5 text-[11px] md:flex lg:gap-5 lg:text-base">
+          <div className="hidden min-w-0 items-center justify-center gap-3 text-xs min-[960px]:flex lg:gap-4 lg:text-sm xl:gap-5 xl:text-base">
             <Link
-              className="text-white/75 transition hover:text-habix-coral"
+              className="shrink-0 whitespace-nowrap text-white/75 transition hover:text-habix-coral"
               href="/#sound"
             >
               What we do
             </Link>
             <Link
-              className="text-white/75 transition hover:text-habix-coral"
+              className="shrink-0 whitespace-nowrap text-white/75 transition hover:text-habix-coral"
               href="/#labels"
             >
               Labels
             </Link>
             <Link
-              className="text-white/75 transition hover:text-habix-coral"
+              className="shrink-0 whitespace-nowrap text-white/75 transition hover:text-habix-coral"
               href="/#playlists"
             >
               Playlists
             </Link>
             <Link
-              className="text-white/75 transition hover:text-habix-coral"
+              className="shrink-0 whitespace-nowrap text-white/75 transition hover:text-habix-coral"
               href="/#music-on-solana"
             >
               Music on Solana
             </Link>
             <Link
-              className="text-white/75 transition hover:text-habix-coral"
+              className="shrink-0 whitespace-nowrap text-white/75 transition hover:text-habix-coral"
               href="/#stores"
             >
               Stores
             </Link>
             <Link
-              className="text-white/75 transition hover:text-habix-coral"
+              className="shrink-0 whitespace-nowrap text-white/75 transition hover:text-habix-coral"
               href="/#about"
             >
               About
             </Link>
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="relative z-10 flex items-center justify-end gap-2">
             <SupportButton />
             <WalletConnect />
           </div>

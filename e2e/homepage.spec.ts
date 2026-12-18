@@ -253,8 +253,8 @@ test('homepage content and wallet picker work on desktop and mobile', async ({pa
     })
   })
 
-  await page.getByRole('button', {name: 'Support'}).click()
-  const supportDialog = page.getByRole('dialog', {name: 'Support Habix Music Group'})
+  await page.getByRole('button', {name: 'Fund'}).click()
+  const supportDialog = page.getByRole('dialog', {name: 'Fund Habix Music Group'})
   await expect(supportDialog).toBeVisible()
   await supportDialog.getByRole('button', {name: '10 USDC'}).click()
   await supportDialog.getByRole('button', {name: 'Continue'}).click()
@@ -266,14 +266,14 @@ test('homepage content and wallet picker work on desktop and mobile', async ({pa
     /^solana:/,
   )
   await expect(supportDialog.getByRole('figure', {name: 'Solana Pay QR code'})).toBeVisible()
-  await supportDialog.getByRole('button', {name: 'Close support dialog'}).click()
+  await supportDialog.getByRole('button', {name: 'Close fund dialog'}).click()
   await expect(supportDialog).not.toBeVisible()
 
   await page.setViewportSize({width: 390, height: 844})
   await expect(page.getByRole('button', {name: 'Connect wallet'})).toBeVisible()
-  await page.getByRole('button', {name: 'Support'}).click()
-  await expect(page.getByRole('dialog', {name: 'Support Habix Music Group'})).toBeVisible()
-  await page.getByRole('button', {name: 'Close support dialog'}).click()
+  await page.getByRole('button', {name: 'Fund'}).click()
+  await expect(page.getByRole('dialog', {name: 'Fund Habix Music Group'})).toBeVisible()
+  await page.getByRole('button', {name: 'Close fund dialog'}).click()
   await expect(page.getByRole('heading', {name: 'Independent music, global ambition.'})).toBeVisible()
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),

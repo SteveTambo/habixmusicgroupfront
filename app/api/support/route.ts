@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
   const apiKey = ivanaApiKey()
   if (!apiKey) {
-    return Response.json({error: 'Support checkout is not configured.'}, {status: 503})
+    return Response.json({error: 'Fund checkout is not configured.'}, {status: 503})
   }
 
   const idempotencyKey = crypto.randomUUID()
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       customer: SUPPORTER,
       lineItems: [
         {
-          title: 'Support Habix Music Group',
+          title: 'Fund Habix Music Group',
           type: 'donation',
           unitPriceUsdc: amount,
           quantity: 1,
@@ -61,7 +61,7 @@ export async function POST(request: Request) {
     const message =
       error instanceof IvanaError && error.message
         ? error.message
-        : 'Support checkout is unavailable right now.'
+        : 'Fund checkout is unavailable right now.'
     return Response.json({error: message.slice(0, 300)}, {status})
   }
 }
